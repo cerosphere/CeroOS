@@ -1,5 +1,14 @@
 # Changelog
 
+## [v1.0.7] - 2026-12-08
+
+### Fixed
+- **Instant Post-Boot Navigation & View Transition Race Guard**:
+  - Cleared the active view immediately with a loading skeleton on route switch (go()), preventing the Dashboard from lingering on screen while Files, Docker, or Virtualization chunks and cold boot APIs load.
+  - Added navigation sequence guards (window.NAV_SEQ) across iewDashboard, iewFiles, iewDocker, iewLxc, and lazy chunk loading (__chunk) so slow in-flight requests from a previous view can no longer overwrite the active page or restart stale timers.
+  - Cleared window._dockerPollTimer in clearViewTimers() to prevent background Docker polling leaks after leaving the Docker view.
+  - Seeded DASH_PREFS from initial /settings on login to eliminate the redundant Dashboard /settings roundtrip and staggered post-login background prefetch/OTA checks to avoid saturating HTTP/1.1 browser connections on fresh boot.
+
 ## [v1.0.6] - 2026-11-14
 
 ### Added
